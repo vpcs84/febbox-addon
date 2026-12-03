@@ -1,53 +1,17 @@
-
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "febbox-addon": {
       "root": ".",
       "framework": "container",
-      "runtime": "container",
-      "buildCommand": "npm install && npm run build"
-    },
-    "web": {
-      "root": "web",
-      "framework": "vite"
+      "runtime": "container"
     }
   },
   "rewrites": [
     {
-      "source": "/manifest.json",
-      "destination": {
-        "service": "febbox-addon"
-      }
-    },
-    {
-      "source": "/:path*/manifest.json",
-      "destination": {
-        "service": "febbox-addon"
-      }
-    },
-    {
-      "source": "/(stream|catalog|meta|subtitles)/:path*",
-      "destination": {
-        "service": "febbox-addon"
-      }
-    },
-    {
-      "source": "/:token/(stream|catalog|meta|subtitles)/:path*",
-      "destination": {
-        "service": "febbox-addon"
-      }
-    },
-    {
-      "source": "/api/:path*",
-      "destination": {
-        "service": "febbox-addon"
-      }
-    },
-    {
       "source": "/(.*)",
       "destination": {
-        "service": "web"
+        "service": "febbox-addon"
       }
     }
   ]
