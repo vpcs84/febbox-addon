@@ -30,7 +30,6 @@ function shutdown(signal) {
     process.exit(0);
   });
 
-  // Garante que conexões keep-alive abertas não travem a saída do container
   if (typeof server.closeIdleConnections === 'function') {
     server.closeIdleConnections();
   }
