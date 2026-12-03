@@ -12,4 +12,5 @@ COPY . .
 RUN npm run build
 
 EXPOSE 7000
-CMD ["npm", "start"]
+CMD ["node", "src/app/server.js"]
+
